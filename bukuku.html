@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bukuku — Toko Buku Pilihan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1410;
+    --paper: #faf8f4;
+    --warm: #f2ede4;
+    --accent: #7c3a1e;
+    --accent-light: #c4713c;
+    --muted: #8a8178;
+    --border: #ddd8ce;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 4rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--paper);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+
+  .logo span {
+    color: var(--ink);
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--ink); }
+
+  .nav-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2px;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .nav-btn:hover { background: var(--accent-light); }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 88vh;
+    align-items: center;
+  }
+
+  .hero-text {
+    padding: 5rem 4rem 5rem 4rem;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+    font-weight: 500;
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 0.85rem 2rem;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--accent-light); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    padding: 0.85rem 2rem;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: border-color 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-ghost:hover { border-color: var(--ink); }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    background: var(--warm);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .book-stack {
+    position: relative;
+    width: 280px;
+    height: 380px;
+  }
+
+  .book-card {
+    position: absolute;
+    border-radius: 3px;
+    box-shadow: 4px 4px 16px rgba(0,0,0,0.12);
+  }
+
+  .book-card.b1 {
+    width: 180px; height: 260px;
+    background: #3b2a5a;
+    top: 60px; left: 20px;
+    transform: rotate(-5deg);
+  }
+
+  .book-card.b2 {
+    width: 175px; height: 255px;
+    background: var(--accent);
+    top: 70px; left: 60px;
+    transform: rotate(2deg);
+  }
+
+  .book-card.b3 {
+    width: 178px; height: 258px;
+    background: #1a3a2e;
+    top: 55px; left: 100px;
+    transform: rotate(8deg);
+  }
+
+  .book-spine {
+    position: absolute;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    color: rgba(255,255,255,0.6);
+    font-family: var(--serif);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+  }
+
+  .quote-bubble {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    background: #fff;
+    border-radius: 3px;
+    padding: 1rem 1.25rem;
+    max-width: 200px;
+    box-shadow: 2px 2px 12px rgba(0,0,0,0.08);
+  }
+
+  .quote-bubble p {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+  }
+
+  .quote-bubble span {
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* CATEGORIES */
+  .section { padding: 5rem 4rem; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 400;
+  }
+
+  .section-link {
+    font-size: 0.85rem;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 1px;
+  }
+
+  .categories {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .cat-card {
+    background: var(--warm);
+    padding: 2rem 1.5rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .cat-card:hover {
+    background: #e9e2d5;
+    border-color: var(--border);
+    transform: translateY(-2px);
+  }
+
+  .cat-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .cat-card h3 {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 400;
+    margin-bottom: 0.25rem;
+  }
+
+  .cat-card p {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 4rem;
+  }
+
+  /* BOOKS GRID */
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .book-item {
+    cursor: pointer;
+  }
+
+  .book-cover {
+    width: 100%;
+    aspect-ratio: 3/4;
+    border-radius: 3px;
+    margin-bottom: 1rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .book-item:hover .book-cover { transform: translateY(-4px); }
+
+  .cover-bg {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 1.5rem;
+  }
+
+  .cover-title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+  }
+
+  .cover-author {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .badge-new {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--accent-light);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+  }
+
+  .book-meta { display: flex; justify-content: space-between; align-items: center; }
+
+  .book-info h4 {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 0.15rem;
+  }
+
+  .book-info p {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .book-price {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .stars {
+    font-size: 0.75rem;
+    color: var(--accent-light);
+    margin-top: 0.25rem;
+  }
+
+  /* BANNER */
+  .banner {
+    margin: 0 4rem;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 4rem;
+    border-radius: 3px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .banner-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 0.75rem;
+  }
+
+  .banner h2 {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+
+  .banner p {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.95rem;
+    max-width: 480px;
+  }
+
+  .banner-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 0.9rem 2rem;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 2px;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+
+  .banner-btn:hover { background: var(--accent-light); }
+
+  /* TESTIMONIAL */
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .testi-card {
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+    border-radius: 2px;
+  }
+
+  .testi-stars {
+    color: var(--accent-light);
+    font-size: 0.8rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .testi-card blockquote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .testi-author {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* FOOTER */
+  footer {
+    margin-top: 6rem;
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+  }
+
+  footer .logo { font-size: 1.3rem; margin-bottom: 0.75rem; display: block; }
+
+  footer p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  footer h5 {
+    font-weight: 500;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  footer ul { list-style: none; }
+
+  footer ul li { margin-bottom: 0.5rem; }
+
+  footer ul a {
+    text-decoration: none;
+    font-size: 0.875rem;
+    color: var(--ink);
+    transition: color 0.2s;
+  }
+
+  footer ul a:hover { color: var(--accent); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding: 1.25rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bottom p {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-visual { min-height: 300px; }
+    .hero-text { padding: 3rem 1.5rem; }
+    .section { padding: 3rem 1.5rem; }
+    .divider { margin: 0 1.5rem; }
+    .categories { grid-template-columns: repeat(2, 1fr); }
+    .books-grid { grid-template-columns: repeat(2, 1fr); }
+    .banner { margin: 0 1.5rem; grid-template-columns: 1fr; gap: 1.5rem; }
+    .testimonials { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr 1fr; gap: 2rem; padding: 2rem 1.5rem; }
+    .footer-bottom { padding: 1rem 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">Buku<span>ku</span></span>
+  <ul>
+    <li><a href="#">Koleksi</a></li>
+    <li><a href="#">Kategori</a></li>
+    <li><a href="#">Rekomendasi</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#">Tentang Kami</a></li>
+  </ul>
+  <button class="nav-btn">Keranjang (0)</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Toko Buku Pilihan Indonesia</p>
+    <h1 class="hero-title">Setiap buku adalah <em>jendela</em> dunia baru</h1>
+    <p class="hero-desc">Temukan ribuan judul buku pilihan — dari fiksi sastra, pengembangan diri, hingga sains populer. Dikirim ke seluruh Indonesia.</p>
+    <div class="hero-actions">
+      <a href="#koleksi" class="btn-primary">Jelajahi Koleksi</a>
+      <a href="#" class="btn-ghost">Lihat Promo</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="book-stack">
+      <div class="book-card b1">
+        <span class="book-spine">Novel Fiksi Ilmiah</span>
+      </div>
+      <div class="book-card b2">
+        <span class="book-spine">Sastra Indonesia</span>
+      </div>
+      <div class="book-card b3">
+        <span class="book-spine">Pengembangan Diri</span>
+      </div>
+    </div>
+    <div class="quote-bubble">
+      <p>"Membaca adalah perjalanan tanpa batas."</p>
+      <span>— Andrea Hirata</span>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="kategori">
+  <div class="section-header">
+    <h2 class="section-title">Jelajahi Kategori</h2>
+    <a href="#" class="section-link">Semua kategori →</a>
+  </div>
+  <div class="categories">
+    <div class="cat-card">
+      <span class="cat-icon">📖</span>
+      <h3>Sastra & Fiksi</h3>
+      <p>243 judul tersedia</p>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🧠</span>
+      <h3>Pengembangan Diri</h3>
+      <p>187 judul tersedia</p>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🔬</span>
+      <h3>Sains & Teknologi</h3>
+      <p>154 judul tersedia</p>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🏛️</span>
+      <h3>Sejarah & Budaya</h3>
+      <p>98 judul tersedia</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BOOKS -->
+<section class="section" id="koleksi">
+  <div class="section-header">
+    <h2 class="section-title">Buku Terlaris</h2>
+    <a href="#" class="section-link">Lihat semua →</a>
+  </div>
+  <div class="books-grid">
+
+    <div class="book-item">
+      <div class="book-cover">
+        <div class="cover-bg" style="background: linear-gradient(160deg, #3b2a5a 0%, #7c3a1e 100%);">
+          <p class="cover-title">Bumi Manusia</p>
+          <p class="cover-author">Pramoedya Ananta Toer</p>
+        </div>
+        <span class="badge-new">Klasik</span>
+      </div>
+      <div class="book-meta">
+        <div class="book-info">
+          <h4>Bumi Manusia</h4>
+          <p>Pramoedya Ananta Toer</p>
+          <div class="stars">★★★★★</div>
+        </div>
+        <span class="book-price">Rp 95.000</span>
+      </div>
+    </div>
+
+    <div class="book-item">
+      <div class="book-cover">
+        <div class="cover-bg" style="background: linear-gradient(160deg, #1a3a2e 0%, #2d6a4f 100%);">
+          <p class="cover-title">Atomic Habits</p>
+          <p class="cover-author">James Clear</p>
+        </div>
+        <span class="badge-new">Bestseller</span>
+      </div>
+      <div class="book-meta">
+        <div class="book-info">
+          <h4>Atomic Habits</h4>
+          <p>James Clear</p>
+          <div class="stars">★★★★★</div>
+        </div>
+        <span class="book-price">Rp 119.000</span>
+      </div>
+    </div>
+
+    <div class="book-item">
+      <div class="book-cover">
+        <div class="cover-bg" style="background: linear-gradient(160deg, #185fa5 0%, #378add 100%);">
+          <p class="cover-title">Sapiens</p>
+          <p class="cover-author">Yuval Noah Harari</p>
+        </div>
+      </div>
+      <div class="book-meta">
+        <div class="book-info">
+          <h4>Sapiens</h4>
+          <p>Yuval Noah Harari</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+        <span class="book-price">Rp 129.000</span>
+      </div>
+    </div>
+
+    <div class="book-item">
+      <div class="book-cover">
+        <div class="cover-bg" style="background: linear-gradient(160deg, #993c1d 0%, #c4713c 100%);">
+          <p class="cover-title">Laskar Pelangi</p>
+          <p class="cover-author">Andrea Hirata</p>
+        </div>
+      </div>
+      <div class="book-meta">
+        <div class="book-info">
+          <h4>Laskar Pelangi</h4>
+          <p>Andrea Hirata</p>
+          <div class="stars">★★★★★</div>
+        </div>
+        <span class="book-price">Rp 85.000</span>
+      </div>
+    </div>
+
+    <div class="book-item">
+      <div class="book-cover">
+        <div class="cover-bg" style="background: linear-gradient(160deg, #2c2c2a 0%, #5f5e5a 100%);">
+          <p class="cover-title">Think Again</p>
+          <p class="cover-author">Adam Grant</p>
+        </div>
+        <span class="badge-new">Baru</span>
+      </div>
+      <div class="book-meta">
+        <div class="book-info">
+          <h4>Think Again</h4>
+          <p>Adam Grant</p>
+          <div class="stars">★★★★☆</div>
+        </div>
+        <span class="book-price">Rp 109.000</span>
+      </div>
+    </div>
+
+    <div class="book-item">
+      <div class="book-cover">
+        <div class="cover-bg" style="background: linear-gradient(160deg, #533489 0%, #afa9ec 100%);">
+          <p class="cover-title">Filosofi Teras</p>
+          <p class="cover-author">Henry Manampiring</p>
+        </div>
+      </div>
+      <div class="book-meta">
+        <div class="book-info">
+          <h4>Filosofi Teras</h4>
+          <p>Henry Manampiring</p>
+          <div class="stars">★★★★★</div>
+        </div>
+        <span class="book-price">Rp 99.000</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BANNER -->
+<div class="banner">
+  <div>
+    <p class="banner-tag">Penawaran Terbatas</p>
+    <h2>Diskon 30% untuk semua buku fiksi bulan ini</h2>
+    <p>Rayakan bulan literasi bersama kami. Gunakan kode <strong>BACA30</strong> saat checkout.</p>
+  </div>
+  <button class="banner-btn">Klaim Diskon Sekarang</button>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Kata Pembaca</h2>
+  </div>
+  <div class="testimonials">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <blockquote>"Pengiriman cepat, buku tiba dalam kondisi sempurna. Koleksinya juga sangat lengkap dan beragam!"</blockquote>
+      <p class="testi-author">— Sari Dewi, Jakarta</p>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <blockquote>"Saya suka fitur rekomendasinya. Berhasil menemukan banyak buku baru yang akhirnya jadi favorit."</blockquote>
+      <p class="testi-author">— Budi Santoso, Surabaya</p>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★☆</div>
+      <blockquote>"Harga kompetitif dan sering ada promo menarik. Toko buku online favorit saya untuk 2 tahun terakhir."</blockquote>
+      <p class="testi-author">— Rina Kusuma, Bandung</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <span class="logo">Buku<span style="color: #1a1410">ku</span></span>
+    <p>Toko buku online pilihan dengan koleksi lengkap dan pengiriman ke seluruh Indonesia. Membaca adalah investasi terbaik.</p>
+  </div>
+  <div>
+    <h5>Belanja</h5>
+    <ul>
+      <li><a href="#">Semua Buku</a></li>
+      <li><a href="#">Buku Baru</a></li>
+      <li><a href="#">Bestseller</a></li>
+      <li><a href="#">Promo</a></li>
+    </ul>
+  </div>
+  <div>
+    <h5>Bantuan</h5>
+    <ul>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Cara Pesan</a></li>
+      <li><a href="#">Pengiriman</a></li>
+      <li><a href="#">Retur</a></li>
+    </ul>
+  </div>
+  <div>
+    <h5>Tentang</h5>
+    <ul>
+      <li><a href="#">Tentang Kami</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Karir</a></li>
+      <li><a href="#">Kontak</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <p>© 2025 Bukuku. Semua hak dilindungi.</p>
+  <p>Dibuat dengan ❤ untuk para pencinta buku Indonesia</p>
+</div>
+
+</body>
+</html>
